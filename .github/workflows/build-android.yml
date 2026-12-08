@@ -38,9 +38,13 @@ jobs:
           cp templates_extract/templates/* ~/.local/share/godot/export_templates/4.7.2.stable/
           ls ~/.local/share/godot/export_templates/4.7.2.stable/ | head
 
-      - name: Export APK
+      - name: Generate release keystore
         run: |
           mkdir -p build
+          keytool -genkeypair -keystore build/release.keystore -alias naiwa -storepass naiwa123 -keypass naiwa123 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NaiwaStrategy, OU=WorkBuddy, O=WorkBuddy, L=Beijing, ST=Beijing, C=CN" -noprompt
+
+      - name: Export APK
+        run: |
           godot --headless --path . --export-release "Android" build/naiwa-strategy.apk
           ls -lh build/naiwa-strategy.apk
 
