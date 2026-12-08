@@ -1,5 +1,6 @@
 [application]
 config/name="NaiwaStrategy"
+config/icon="res://icon.png"
 run/main_scene="res://StartScreen.tscn"
 config/features=PackedStringArray("4.2")
 
