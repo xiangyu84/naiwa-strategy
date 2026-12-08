@@ -1,5 +1,5 @@
 [application]
-config/name="双人生存家园"
+config/name="NaiwaStrategy"
 run/main_scene="res://StartScreen.tscn"
 config/features=PackedStringArray("4.2")
 
@@ -13,6 +13,7 @@ window/handheld/orientation="landscape"
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 
 [gdscript]
 warnings/enable_all_warnings=true
