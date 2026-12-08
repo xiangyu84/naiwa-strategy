@@ -12,11 +12,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install dependencies
+      - name: Install JDK 17
         run: sudo apt-get update && sudo apt-get install -y unzip wget openjdk-17-jdk
+
+      - name: Verify Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls "$ANDROID_HOME/platform-tools" | head
+          ls "$ANDROID_HOME/build-tools" | head
 
       - name: Download Godot 4.7.2
         run: |
@@ -24,6 +28,7 @@ jobs:
           unzip -q godot.zip
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           sudo mv Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
 
       - name: Install export templates
         run: |
@@ -31,14 +36,17 @@ jobs:
           wget -q https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz -O templates.tpz
           unzip -q templates.tpz -d templates_extract
           cp templates_extract/templates/* ~/.local/share/godot/export_templates/4.7.2.stable/
+          ls ~/.local/share/godot/export_templates/4.7.2.stable/ | head
 
       - name: Export APK
         run: |
           mkdir -p build
           godot --headless --path . --export-release "Android" build/naiwa-strategy.apk
+          ls -lh build/naiwa-strategy.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: naiwa-strategy-apk
           path: build/naiwa-strategy.apk
+          if-no-files-found: error
